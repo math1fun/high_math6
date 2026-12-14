@@ -1,0 +1,770 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>고등학교 미적분Ⅱ 개념 한눈에 총정리</title><style>
+  :root{
+    --bg:#F6F8F7; --panel:#FFFFFF; --ink:#16233B; --body:#33415C; --muted:#6B7A90;
+    --line:#DCE6E2; --line-soft:#E9EFED;
+    --c1:#2563EB; --c1-soft:#EAF1FE;
+    --c2:#059669; --c2-soft:#E7F6EF;
+    --c3:#7C3AED; --c3-soft:#F1EAFE;
+    --c4:#D97706; --c4-soft:#FDF0DF;
+    --c5:#DB2777; --c5-soft:#FCE8F1;
+    --c6:#0D9488; --c6-soft:#E3F5F3;
+    --c7:#4F46E5; --c7-soft:#EEEDFC;
+    --amber:#B45309; --amber-soft:#FEF3E2;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{ margin:0; font-family:"Noto Sans KR","Malgun Gothic",system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--body); line-height:1.62; }
+  .math{ font-family:"Georgia","Times New Roman",serif; font-style:italic; }
+
+  .hero{ position:relative; background:linear-gradient(135deg, #101B30 0%, #16233B 55%, #241832 100%); color:#F3F6F5; padding:56px 24px 44px; overflow:hidden; }
+  .hero::before{ content:""; position:absolute; inset:0; background-image:linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px); background-size:34px 34px; mask-image:linear-gradient(180deg, rgba(0,0,0,.9), rgba(0,0,0,.15)); }
+  .hero-inner{position:relative; max-width:1180px; margin:0 auto;}
+  .hero-eyebrow{ font-size:13px; color:#F4B8D6; letter-spacing:.02em; margin:0 0 10px; }
+  .hero h1{ font-size:clamp(24px,3.6vw,36px); margin:0 0 12px; font-weight:700; letter-spacing:-0.01em; }
+  .hero p{ margin:0; color:#B9C6D9; font-size:15px; max-width:640px;}
+  .hero-curve{ position:absolute; right:-40px; bottom:-30px; width:340px; height:220px; opacity:.9; pointer-events:none; }
+  @media (max-width:720px){ .hero-curve{display:none;} }
+
+  .layout{ max-width:1180px; margin:0 auto; display:grid; grid-template-columns:250px 1fr; gap:0; align-items:start; }
+  @media (max-width:900px){ .layout{grid-template-columns:1fr;} }
+
+  .sidebar{ position:sticky; top:0; height:100vh; overflow-y:auto; padding:22px 14px 40px 24px; border-right:1px solid var(--line); background:var(--bg); }
+  @media (max-width:900px){ .sidebar{ position:static; height:auto; overflow:visible; border-right:none; border-bottom:1px solid var(--line); padding:16px 16px 8px; } }
+  .sidebar-title{ font-size:11px; color:var(--muted); letter-spacing:.06em; margin:4px 0 12px; text-transform:uppercase; }
+  .toc-chapter{margin-bottom:6px;}
+  .toc-chapter-head{ display:flex; align-items:center; gap:8px; font-size:13px; font-weight:700; color:var(--ink); padding:8px 10px; border-radius:8px; }
+  .toc-dot{width:8px; height:8px; border-radius:50%; flex:0 0 auto; transition:transform .25s ease;}
+  .toc-chapter-head:hover .toc-dot{ animation:popDot .5s ease; }
+  .toc-list{list-style:none; margin:2px 0 10px; padding:0 0 0 26px;}
+  .toc-list li{margin:1px 0;}
+  .toc-list a{ display:block; font-size:12.3px; color:var(--muted); text-decoration:none; padding:4px 8px; border-radius:6px; border-left:2px solid transparent; transition:background .2s ease, color .2s ease, padding-left .2s ease; }
+  .toc-list a:hover{ background:var(--line-soft); color:var(--ink); padding-left:11px; }
+  .toc-list a.active{ color:var(--ink); font-weight:700; background:var(--line-soft); }
+
+  main{padding:36px 28px 100px;}
+  @media (max-width:600px){ main{padding:26px 16px 80px;} }
+
+  .chapter-banner{ display:flex; align-items:baseline; gap:12px; margin:52px 0 22px; padding-top:6px; }
+  .chapter-banner:first-of-type{margin-top:8px;}
+  .chapter-num{ font-size:13px; font-weight:700; color:#fff; padding:4px 10px; border-radius:20px; }
+  .chapter-banner h2{ margin:0; font-size:21px; color:var(--ink); font-weight:700;}
+  .chapter-sub{ margin:0 0 26px; color:var(--muted); font-size:13.5px;}
+
+  .concept{ background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:22px 24px; margin-bottom:16px; scroll-margin-top:18px; }
+  .concept-head{ display:flex; align-items:center; gap:10px; margin-bottom:10px; }
+  .concept-num{ font-size:11.5px; font-weight:800; color:#fff; width:30px; height:30px; border-radius:9px; display:flex; align-items:center; justify-content:center; flex:0 0 auto; transition:transform .25s ease; }
+  .concept:hover .concept-num{ transform:scale(1.1) rotate(-4deg); }
+  .concept h3{ margin:0; font-size:16px; color:var(--ink); font-weight:700;}
+
+  .def{ font-size:14.3px; color:var(--body); }
+  .def p{ margin:0 0 8px; }
+  .def ul{ margin:6px 0 8px; padding-left:20px; }
+  .def ul ul{ margin:4px 0; }
+  .def ol{ margin:6px 0 8px; padding-left:20px; }
+  .def li{ margin:4px 0; }
+
+  .formula{ background:var(--soft, #F3F6F5); border-left:3px solid var(--accent, #999); border-radius:0 8px 8px 0; padding:11px 14px; margin:10px 0; font-size:14.3px; overflow-x:auto; }
+  .formula .math{color:var(--ink);}
+
+  .tip{ margin-top:10px; font-size:12.8px; padding:9px 12px; background:var(--amber-soft); color:#7C4A0A; border-radius:8px; border-left:3px solid var(--amber); }
+
+  details.example{ margin-top:12px; border:1px dashed var(--line); border-radius:10px; background:#FBFDFC; padding:0 14px; }
+  details.example summary{ cursor:pointer; list-style:none; padding:10px 0; font-size:13px; font-weight:700; color:var(--accent,#333); display:flex; align-items:center; gap:6px; }
+  details.example summary::before{ content:"▸"; display:inline-block; transition:transform .15s ease; font-size:11px; }
+  details.example[open] summary::before{ transform:rotate(90deg); }
+  .example-body{ padding:0 0 14px; font-size:13.3px; color:var(--body); }
+  .example-body p{margin:6px 0;}
+  .example-body.fade-in{ animation:fadeIn .35s ease; }
+
+  .frac{ display:inline-flex; flex-direction:column; vertical-align:middle; text-align:center; margin:0 3px; line-height:1.05; font-size:.94em; }
+  .frac .num{ border-bottom:1.3px solid currentColor; padding:0 4px 2px; }
+  .frac .den{ padding:2px 4px 0; }
+  .seg{ text-decoration:overline; }
+  .rdot{ position:relative; display:inline-block; padding-top:.5em; }
+  .rdot::after{
+    content:""; position:absolute; top:.02em; left:50%; transform:translateX(-50%);
+    width:.16em; height:.16em; border-radius:50%; background:currentColor;
+  }
+
+  .dtable{ width:100%; border-collapse:collapse; margin:12px 0; font-size:12.6px; }
+  .dtable th, .dtable td{ border:1px solid var(--line); padding:6px 8px; text-align:center; }
+  .dtable th{ background:var(--line-soft); font-weight:700; color:var(--ink); }
+  .dtable td{ background:#fff; }
+
+  .concept-figure{ display:flex; justify-content:center; margin:6px 0 14px; }
+  .concept-figure svg{ width:100%; max-width:260px; height:auto; overflow:visible; }
+  .concept-figure text{ font-family:"Georgia","Times New Roman",serif; font-style:italic; }
+
+  /* ---------- INTERACTIVE WIDGETS (Brilliant-style explore figures) ---------- */
+  .concept-figure.is-live{ flex-direction:column; align-items:center; gap:2px; }
+  .concept-figure.is-live svg{ max-width:280px; }
+  .live-badge{
+    display:inline-flex; align-items:center; gap:5px; font-size:10.5px; font-weight:700;
+    color:#fff; background:var(--accent-ui,#888); border-radius:7px; padding:3px 9px;
+    margin-bottom:8px; letter-spacing:.02em;
+  }
+  .live-badge::before{ content:"◆"; font-size:8px; animation:popDot 1.6s ease infinite; }
+  .figure-controls{
+    display:flex; flex-wrap:wrap; gap:14px 20px; align-items:center; justify-content:center;
+    margin-top:10px; font-size:12.5px; color:var(--body);
+  }
+  .figure-controls label{ display:flex; align-items:center; gap:7px; white-space:nowrap; }
+  .figure-controls input[type=range]{
+    width:110px; accent-color:var(--accent-ui,#333); vertical-align:middle; cursor:pointer;
+  }
+  .live-val{
+    font-weight:700; color:var(--ink); font-family:"Georgia","Times New Roman",serif; font-style:italic;
+    min-width:26px; display:inline-block; text-align:center;
+  }
+  .drag-hint{ font-size:11.5px; color:var(--muted); text-align:center; margin-top:6px; }
+  .live-readout{
+    font-size:12.5px; color:var(--body); text-align:center; margin-top:8px;
+    background:var(--soft-ui,#F3F6F5); border-radius:8px; padding:8px 12px; line-height:1.6;
+  }
+  .live-readout b{ color:var(--ink); }
+  .live-readout .ok{ color:#059669; font-weight:700; }
+  .drag-handle{ cursor:grab; touch-action:none; }
+  .drag-handle:active{ cursor:grabbing; }
+  .sim-btn{
+    font-size:12.5px; font-weight:700; color:#fff; background:var(--accent-ui,#888);
+    border:none; border-radius:8px; padding:8px 14px; cursor:pointer; transition:transform .12s ease;
+  }
+  .sim-btn:active{ transform:scale(.95); }
+  .sim-btn.ghost{ background:transparent; color:var(--accent-ui,#888); border:1.5px solid var(--accent-ui,#888); }
+
+  .ch1 .concept-num, .ch1 .toc-dot, .ch1 .chapter-num{background:var(--c1);}
+  .ch1 .formula{--soft:var(--c1-soft); --accent:var(--c1);}
+  .ch1 .concept{border-top:3px solid var(--c1);}
+  .ch1 details.example summary{--accent:var(--c1); color:var(--c1);}
+
+  .ch2 .concept-num, .ch2 .toc-dot, .ch2 .chapter-num{background:var(--c2);}
+  .ch2 .formula{--soft:var(--c2-soft); --accent:var(--c2);}
+  .ch2 .concept{border-top:3px solid var(--c2);}
+  .ch2 details.example summary{--accent:var(--c2); color:var(--c2);}
+
+  .ch3 .concept-num, .ch3 .toc-dot, .ch3 .chapter-num{background:var(--c3);}
+  .ch3 .formula{--soft:var(--c3-soft); --accent:var(--c3);}
+  .ch3 .concept{border-top:3px solid var(--c3);}
+  .ch3 details.example summary{--accent:var(--c3); color:var(--c3);}
+
+  .ch4 .concept-num, .ch4 .toc-dot, .ch4 .chapter-num{background:var(--c4);}
+  .ch4 .formula{--soft:var(--c4-soft); --accent:var(--c4);}
+  .ch4 .concept{border-top:3px solid var(--c4);}
+  .ch4 details.example summary{--accent:var(--c4); color:var(--c4);}
+
+  .ch5 .concept-num, .ch5 .toc-dot, .ch5 .chapter-num{background:var(--c5);}
+  .ch5 .formula{--soft:var(--c5-soft); --accent:var(--c5);}
+  .ch5 .concept{border-top:3px solid var(--c5);}
+  .ch5 details.example summary{--accent:var(--c5); color:var(--c5);}
+
+  .ch6 .concept-num, .ch6 .toc-dot, .ch6 .chapter-num{background:var(--c6);}
+  .ch6 .formula{--soft:var(--c6-soft); --accent:var(--c6);}
+  .ch6 .concept{border-top:3px solid var(--c6);}
+  .ch6 details.example summary{--accent:var(--c6); color:var(--c6);}
+
+  .ch7 .concept-num, .ch7 .toc-dot, .ch7 .chapter-num{background:var(--c7);}
+  .ch7 .formula{--soft:var(--c7-soft); --accent:var(--c7);}
+  .ch7 .concept{border-top:3px solid var(--c7);}
+  .ch7 details.example summary{--accent:var(--c7); color:var(--c7);}
+
+  footer{ text-align:center; color:var(--muted); font-size:12.5px; padding:24px; border-top:1px solid var(--line); }
+
+  .mobile-jump{ display:none; gap:8px; padding:10px 16px; overflow-x:auto; border-bottom:1px solid var(--line); background:var(--panel); }
+  .mobile-jump a{ flex:0 0 auto; font-size:12px; font-weight:700; color:#fff; padding:7px 11px; border-radius:20px; text-decoration:none; white-space:nowrap; transition:transform .15s ease; }
+  .mobile-jump a:active{ transform:scale(.95); }
+  @media (max-width:900px){ .mobile-jump{display:flex;} }
+
+  #scroll-progress{ position:fixed; top:0; left:0; height:3px; width:0%; background:linear-gradient(90deg, var(--c1), var(--c2), var(--c3), var(--c4), var(--c5), var(--c6), var(--c7)); z-index:999; }
+  @keyframes fadeInDown{ from{ opacity:0; transform:translateY(-14px);} to{ opacity:1; transform:translateY(0);} }
+  @keyframes fadeIn{ from{opacity:0;} to{opacity:1;} }
+  @keyframes popDot{ 0%{transform:scale(1);} 50%{transform:scale(1.55);} 100%{transform:scale(1);} }
+
+  .hero-inner > *{ opacity:0; animation:fadeInDown .7s ease forwards; }
+  .hero-eyebrow{ animation-delay:.05s; }
+  .hero h1{ animation-delay:.15s; }
+  .hero p{ animation-delay:.25s; }
+  .hero-curve{ opacity:0; animation:fadeIn 1s ease .35s forwards; }
+
+  .concept, .chapter-banner, .chapter-sub{ opacity:0; transform:translateY(18px); transition:opacity .55s cubic-bezier(.22,.61,.36,1), transform .55s cubic-bezier(.22,.61,.36,1), box-shadow .25s ease; }
+  .concept.in-view, .chapter-banner.in-view, .chapter-sub.in-view{ opacity:1; transform:translateY(0); }
+  .concept:hover{ box-shadow:0 10px 26px -14px rgba(22,35,59,.22); }
+
+  @media (prefers-reduced-motion: reduce){
+    *:not(.intro-orb):not(.intro-symbol):not(.dot):not(.intro-arrow), :not(.intro)::before, *::after{ animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important; scroll-behavior:auto !important; }
+    .concept, .chapter-banner, .chapter-sub{ opacity:1 !important; transform:none !important; }
+  }
+
+  /* ---------- INTRO SCREEN ---------- */
+  .intro{
+    position:relative;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    padding:64px 24px 56px;
+    text-align:center;
+    overflow:hidden;
+    background:linear-gradient(165deg, #0A1122 0%, #101B30 48%, #1C1533 100%);
+    color:#F3F6F5;
+  }
+  .intro::before{
+    content:"";
+    position:absolute; inset:0;
+    background-image:
+      linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px);
+    background-size:38px 38px;
+    mask-image:radial-gradient(circle at 50% 40%, rgba(0,0,0,.85), transparent 72%);
+    pointer-events:none;
+    animation:introGridPulse 6s ease-in-out infinite;
+  }
+  .intro-orb{
+    position:absolute;
+    border-radius:50%;
+    filter:blur(6px);
+    pointer-events:none;
+    will-change:transform;
+  }
+  .intro-orb-1{
+    width:560px; height:560px; left:-6%; top:-10%;
+    background:radial-gradient(circle, rgba(37,99,235,.60), transparent 68%);
+    animation:introDrift1 13s ease-in-out infinite;
+  }
+  .intro-orb-2{
+    width:520px; height:520px; right:-8%; top:8%;
+    background:radial-gradient(circle, rgba(219,39,119,.50), transparent 68%);
+    animation:introDrift2 16s ease-in-out infinite;
+  }
+  .intro-orb-3{
+    width:600px; height:600px; left:20%; bottom:-22%;
+    background:radial-gradient(circle, rgba(13,148,136,.45), transparent 68%);
+    animation:introDrift3 18s ease-in-out infinite;
+  }
+  .intro-orb-4{
+    width:380px; height:380px; right:12%; bottom:-12%;
+    background:radial-gradient(circle, rgba(5,150,105,.42), transparent 68%);
+    animation:introDrift1 15s ease-in-out infinite reverse;
+  }
+  @keyframes introGridPulse{
+    0%,100%{ opacity:.75; }
+    50%{ opacity:1; }
+  }
+  @keyframes introDrift1{
+    0%,100%{ transform:translate(0,0) scale(1); }
+    50%{ transform:translate(9%,12%) scale(1.15); }
+  }
+  @keyframes introDrift2{
+    0%,100%{ transform:translate(0,0) scale(1); }
+    50%{ transform:translate(-11%,9%) scale(1.12); }
+  }
+  @keyframes introDrift3{
+    0%,100%{ transform:translate(0,0) scale(1); }
+    50%{ transform:translate(8%,-11%) scale(1.18); }
+  }
+  .intro-symbol{
+    position:absolute;
+    font-family:"Georgia","Times New Roman",serif;
+    font-style:italic;
+    color:rgba(255,255,255,.22);
+    pointer-events:none;
+    user-select:none;
+    z-index:1;
+    animation:introFloatUp linear infinite;
+  }
+  @keyframes introFloatUp{
+    0%{ transform:translateY(0) rotate(0deg); opacity:0; }
+    10%{ opacity:1; }
+    90%{ opacity:1; }
+    100%{ transform:translateY(-92vh) rotate(12deg); opacity:0; }
+  }
+  .intro-inner{ position:relative; z-index:2; max-width:760px; margin:0 auto; }
+  .intro-inner > *{ opacity:0; animation:fadeInDown .8s ease forwards; }
+  .intro-eyebrow{ animation-delay:.05s; }
+  .intro-title{ animation-delay:.18s; }
+  .intro-subtitle{ animation-delay:.28s; }
+  .intro-desc{ animation-delay:.38s; }
+  /* 배지·통계·버튼은 그룹 페이드 대신 각 항목이 순서대로 튀어 오르듯 등장 */
+  .intro-badges, .intro-stats{ opacity:1; animation:none; }
+  @keyframes introPopUp{
+    from{ opacity:0; transform:translateY(12px) scale(.94); }
+    to{ opacity:1; transform:translateY(0) scale(1); }
+  }
+  .intro-badge{ opacity:0; animation:introPopUp .5s cubic-bezier(.22,.61,.36,1) forwards; }
+  .intro-badge:nth-child(1){ animation-delay:.52s; }
+  .intro-badge:nth-child(2){ animation-delay:.60s; }
+  .intro-badge:nth-child(3){ animation-delay:.68s; }
+  .intro-badge:nth-child(4){ animation-delay:.76s; }
+  .intro-badge:nth-child(5){ animation-delay:.84s; }
+  .intro-badge:nth-child(6){ animation-delay:.92s; }
+  .intro-badge:nth-child(7){ animation-delay:1.00s; }
+  .intro-stat{ opacity:0; animation:introPopUp .5s cubic-bezier(.22,.61,.36,1) forwards; }
+  .intro-stat:nth-child(1){ animation-delay:1.14s; }
+  .intro-stat:nth-child(2){ animation-delay:1.22s; }
+  .intro-stat:nth-child(3){ animation-delay:1.30s; }
+  .intro-stat:nth-child(4){ animation-delay:1.38s; }
+
+  .intro-eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    font-size:12.5px; letter-spacing:.14em; text-transform:uppercase;
+    color:#C9BCF7; margin:0 0 22px;
+    border:1px solid rgba(201,188,247,.35);
+    border-radius:999px; padding:7px 16px;
+    background:rgba(255,255,255,.03);
+  }
+  .intro-eyebrow .dot{ width:6px; height:6px; border-radius:50%; background:#B7A6F5; animation:popDot 1.8s ease infinite; }
+
+  .intro-title{
+    margin:0 0 8px;
+    font-weight:800;
+    letter-spacing:-0.02em;
+    font-size:clamp(38px,6.4vw,62px);
+    line-height:1.14;
+    background:linear-gradient(100deg, #FFFFFF 20%, #CBD8F5 55%, #B7A6F5 85%);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .intro-subtitle{
+    margin:0 0 26px;
+    font-size:clamp(16px,2.4vw,20px);
+    font-weight:700;
+    color:#B9C6D9;
+    letter-spacing:.01em;
+  }
+  .intro-desc{
+    margin:0 auto 30px;
+    max-width:560px;
+    font-size:15px;
+    color:#AEBBD1;
+    line-height:1.75;
+  }
+  .intro-badges{
+    display:flex; flex-wrap:wrap; justify-content:center; gap:10px;
+    margin:0 0 34px;
+  }
+  .intro-badge{
+    display:flex; align-items:center; gap:8px;
+    font-size:13px; font-weight:700; color:#EDEFF7;
+    padding:8px 14px 8px 10px; border-radius:999px;
+    background:rgba(255,255,255,.055);
+    border:1px solid rgba(255,255,255,.10);
+  }
+  .intro-badge .chip{ width:9px; height:9px; border-radius:50%; flex:0 0 auto; }
+
+  .intro-stats{
+    display:flex; justify-content:center; gap:0;
+    margin:0 0 40px;
+    border-top:1px solid rgba(255,255,255,.12);
+    border-bottom:1px solid rgba(255,255,255,.12);
+    padding:22px 0;
+  }
+  .intro-stat{ padding:0 28px; }
+  .intro-stat + .intro-stat{ border-left:1px solid rgba(255,255,255,.12); }
+  .intro-stat b{
+    display:block; font-size:clamp(24px,4vw,32px); font-weight:800; color:#fff;
+    line-height:1;
+  }
+  .intro-stat span{
+    display:block; margin-top:6px; font-size:12px; color:#9FADC4; letter-spacing:.02em;
+  }
+
+  .intro-cta{
+    display:inline-flex; flex-direction:column; align-items:center; gap:10px;
+    opacity:0; animation:introPopUp .6s cubic-bezier(.22,.61,.36,1) 1.44s forwards;
+  }
+  .intro-cta a{
+    display:inline-flex; align-items:center; gap:8px;
+    font-size:14px; font-weight:700; color:#101B30;
+    background:linear-gradient(100deg,#F3F6F5,#DCE6E2);
+    padding:13px 26px; border-radius:999px; text-decoration:none;
+    box-shadow:0 14px 30px -12px rgba(0,0,0,.55);
+    transition:transform .2s ease, box-shadow .2s ease;
+  }
+  .intro-cta a:hover{ transform:translateY(-2px); box-shadow:0 18px 34px -12px rgba(0,0,0,.6); }
+  .intro-cta small{ color:#7E8BA3; font-size:11.5px; letter-spacing:.03em; }
+  .intro-cta svg{ animation:introBounce 1.6s ease-in-out infinite; }
+
+  @keyframes introBounce{
+    0%,100%{ transform:translateY(0); }
+    50%{ transform:translateY(4px); }
+  }
+
+  @media (max-width:600px){
+    .intro{ padding:56px 18px 44px; }
+    .intro-stats{ flex-wrap:wrap; row-gap:16px; }
+    .intro-stat{ padding:0 16px; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .intro-inner > *, .intro-badge, .intro-stat{ opacity:1 !important; animation:none !important; }
+  }
+
+  /* ================= BRILLIANT LAYER (added) ================= */
+  .concept-figure.is-live{ width:100%; background:#FBFDFC; border:1.5px solid var(--line); border-radius:16px; padding:14px 12px 12px; margin:8px 0 16px; }
+  .concept-figure.is-live.lab svg{ width:100%; max-width:380px; height:auto; overflow:visible; touch-action:manipulation; }
+  .lab text{ font-family:"Noto Sans KR","Malgun Gothic",system-ui,sans-serif; font-style:normal; }
+  .lab text.i{ font-family:"Georgia","Times New Roman",serif; font-style:italic; }
+  .lab.pending{ min-height:150px; }
+  .lab .ok{ color:#059669; font-weight:700; }
+  .lab .bad-t{ color:#DC2626; font-weight:700; }
+  .lab .dim{ color:var(--muted); font-size:12px; }
+  .live-badge{ font-size:11.5px; padding:4px 11px; }
+  .live-readout{ width:100%; max-width:420px; border:1.5px solid var(--line-soft); background:var(--soft-ui,#F3F6F5); }
+  .live-readout .math{ font-size:13.5px; }
+  .sim-btn{ box-shadow:0 3px 0 rgba(22,35,59,.22); transition:transform .1s ease, box-shadow .1s ease; }
+  .sim-btn:active{ transform:translateY(2px); box-shadow:0 1px 0 rgba(22,35,59,.22); }
+  .sim-btn.ghost{ background:#fff; box-shadow:0 3px 0 var(--line); }
+  .sim-btn:disabled{ opacity:.45; cursor:default; box-shadow:none; }
+  button:focus-visible, a:focus-visible, input:focus-visible, [role=button]:focus-visible{ outline:3px solid #93B4FF; outline-offset:2px; }
+
+  .tabs{ display:flex; flex-wrap:wrap; justify-content:center; gap:6px; margin:4px 0 10px; }
+  .tab{ font:inherit; font-size:12.5px; font-weight:700; padding:6px 13px; border-radius:999px; border:1.5px solid var(--line); background:#fff; color:var(--body); cursor:pointer; transition:background .15s ease, color .15s ease; }
+  .tab:hover{ background:var(--line-soft); }
+  .tab[aria-pressed=true]{ background:var(--accent-ui,#333); border-color:var(--accent-ui,#333); color:#fff; }
+
+  .lights{ display:flex; flex-wrap:wrap; gap:6px; justify-content:center; margin:10px 0 2px; }
+  .light{ font-size:12px; font-weight:700; padding:5px 11px 5px 9px; border-radius:999px; border:1.5px solid var(--line); background:#fff; color:var(--muted); display:inline-flex; align-items:center; gap:6px; transition:all .2s ease; }
+  .light::before{ content:""; width:9px; height:9px; border-radius:50%; background:#CBD5E1; transition:background .2s ease; }
+  .light.on{ border-color:#059669; background:#E7F6EF; color:#047857; }
+  .light.on::before{ background:#059669; box-shadow:0 0 0 3px rgba(5,150,105,.2); }
+
+  .numcard{ font:700 34px/1 Georgia,serif; font-style:italic; color:var(--ink); background:#fff; border:2px solid var(--accent-ui); border-radius:16px; padding:14px 26px; margin:6px 0 4px; box-shadow:0 4px 0 var(--soft-ui); min-width:120px; text-align:center; }
+  .dec-card{ background:#fff; border:1.5px solid var(--line); border-radius:12px; padding:12px 16px; width:100%; max-width:380px; margin:2px 0 4px; font-size:13.5px; text-align:center; }
+  .dc-row{ margin:4px 0; } .dc-dec{ margin-top:8px; font:16px Georgia,serif; color:var(--ink); }
+  .pf{ display:inline-block; min-width:26px; padding:1px 8px; border-radius:8px; font-weight:700; }
+  .pf.ok{ background:#E7F6EF; } .pf.bad{ background:#FEE2E2; color:#B91C1C; }
+  .repblock{ background:var(--soft-ui); border-bottom:3px solid var(--accent-ui); padding:0 2px; margin:0 1px; border-radius:3px; }
+  .dec-card .dim{ letter-spacing:.04em; }
+
+  .tokview{ width:100%; text-align:center; margin:4px 0; }
+  .tok-row{ display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:8px; margin:5px 0; }
+  .tok-grp{ display:inline-flex; flex-wrap:wrap; justify-content:center; gap:3px; padding:5px 7px; border:1.5px dashed var(--accent-ui); border-radius:10px; background:#fff; }
+  .tok{ width:22px; height:22px; border-radius:50%; background:var(--accent-ui); color:#fff; font:italic 700 12px/22px Georgia,serif; text-align:center; }
+  .tok.cut{ background:#CBD5E1; text-decoration:line-through; }
+  .tok-op{ font-weight:700; color:var(--muted); }
+  .tok-cap{ font-size:12px; color:var(--muted); }
+  .tok-frac{ display:inline-block; } .tok-bar{ height:2px; background:var(--ink); margin:3px 6px; }
+
+  .stepbox{ width:100%; max-width:420px; background:#fff; border:1.5px solid var(--line); border-radius:14px; padding:12px 14px; margin:2px 0 6px; font-size:13.5px; }
+  .step-title{ font-size:14px; padding-bottom:8px; margin-bottom:6px; border-bottom:1px dashed var(--line); }
+  .step-line{ display:flex; gap:9px; padding:6px 0; }
+  .step-line.new{ animation:fadeIn .4s ease; }
+  .step-no{ flex:0 0 22px; height:22px; border-radius:50%; background:var(--accent-ui); color:#fff; font-size:11.5px; font-weight:800; display:flex; align-items:center; justify-content:center; margin-top:1px; }
+  .step-body{ flex:1; min-width:0; } .step-note{ font-size:12.3px; color:var(--muted); margin-top:2px; }
+  .c-co{ color:var(--ink); } .c-a{ color:#2563EB; } .c-b{ color:#DB2777; }
+
+  .pv-wrap{ display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:10px; margin:6px 0; }
+  .pv{ background:#fff; border:1.5px solid var(--line); border-radius:12px; padding:8px 12px; text-align:center; min-width:130px; }
+  .pv-lab{ font-size:11.5px; color:var(--muted); } .pv-num{ font:700 24px Georgia,serif; color:var(--ink); }
+  .pv-blocks{ display:flex; gap:6px; justify-content:center; align-items:flex-end; min-height:34px; margin-top:4px; }
+  .pv-tens,.pv-ones{ display:flex; gap:2px; align-items:flex-end; flex-wrap:wrap; max-width:96px; justify-content:center; }
+  .pv-ten{ width:8px; height:30px; background:var(--accent-ui); border-radius:2px; display:block; }
+  .pv-one{ width:8px; height:8px; background:#D97706; border-radius:2px; display:block; }
+  .pv-op{ font-size:20px; color:var(--muted); }
+
+  .cellwrap{ width:100%; max-width:420px; margin:4px 0; }
+  .chiprow{ display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin:6px 0; justify-content:center; }
+  .chip{ font-size:12px; font-weight:700; padding:4px 10px; border-radius:999px; }
+  .chip.c1{ background:#EAF1FE; color:#1D4ED8; } .chip.c2{ background:#FDF0DF; color:#B45309; }
+  .chiplab{ font-size:12px; color:var(--muted); min-width:44px; }
+  .cellgrid{ display:grid; gap:5px; align-items:center; justify-items:stretch; text-align:center; }
+  .cell{ font-size:12px; font-weight:700; padding:6px 4px; border-radius:8px; background:#EEF2F7; color:var(--body); }
+  .cell.on{ background:var(--soft-ui); color:var(--accent-ui); } .cell.bad{ background:#FEE2E2; color:#B91C1C; outline:2px solid #DC2626; }
+  .cellgrid.dense .cell{ font-size:11px; padding:5px 2px; }
+
+
+  @media (max-width:600px){ .concept-figure.is-live{ padding:12px 8px; } }
+  .ko{ font-family:inherit; font-style:normal; font-size:.85em; }
+.concept,.chapter-banner,.chapter-sub,.hero-inner>*,.hero-curve,.intro-inner>*{opacity:1!important;transform:none!important;animation:none!important;}
+.wave{width:min(420px,80%);margin:0 auto}.wave path{stroke-dasharray:900;stroke-dashoffset:900;animation:wv 3s ease forwards}@keyframes wv{to{stroke-dashoffset:0}}</style></head><body><div id="scroll-progress"></div>
+<section class="intro" id="intro"><div class="intro-orb intro-orb-1"></div><div class="intro-orb intro-orb-2"></div><div class="intro-orb intro-orb-3"></div><div class="intro-orb intro-orb-4"></div><span class="intro-symbol" style="left:7%; top:68%; font-size:32px; animation-duration:15s; animation-delay:0s;">∫</span><span class="intro-symbol" style="left:17%; top:84%; font-size:22px; animation-duration:18s; animation-delay:2s;">Σ</span><span class="intro-symbol" style="left:30%; top:76%; font-size:26px; animation-duration:16s; animation-delay:5s;">e</span><span class="intro-symbol" style="left:61%; top:90%; font-size:24px; animation-duration:19s; animation-delay:1s;">dy/dx</span><span class="intro-symbol" style="left:74%; top:74%; font-size:30px; animation-duration:15s; animation-delay:4s;">∞</span><span class="intro-symbol" style="left:87%; top:87%; font-size:22px; animation-duration:17s; animation-delay:7s;">lim</span><span class="intro-symbol" style="left:6%; top:20%; font-size:20px; animation-duration:22s; animation-delay:6s;">sin x</span><div class="intro-inner"><p class="intro-eyebrow"><span class="dot"></span>상무고등학교 · 유환수 선생님 자료</p><h1 class="intro-title">미적분Ⅱ 개념 총정리</h1><p class="intro-subtitle">개념 총정리 — 정의부터 실전 예제까지 한 번에</p><svg class="wave" viewBox="0 0 400 60"><path d="M0 50C60 50 60 8 120 8S180 45 240 32 320 28 400 28" fill="none" stroke="#F4B8D6" stroke-width="3"/></svg><p class="intro-desc">교과서 곳곳에 흩어진 내용을 대단원별 흐름으로 다시 엮었습니다. 각 개념은 <b style="color:#DDE3F0;">정의 → 공식 → 예제</b> 순서로 정리되어 있으니, 그림은 직접 움직여 보며 개념을 내 것으로 만들어 보세요.</p><div class="intro-badges"><span class="intro-badge"><span class="chip" style="background:#2563EB;"></span>Ⅰ. 수열의 극한</span><span class="intro-badge"><span class="chip" style="background:#059669;"></span>Ⅱ. 미분법</span><span class="intro-badge"><span class="chip" style="background:#7C3AED;"></span>Ⅲ. 적분법</span></div><div class="intro-stats"><div class="intro-stat"><b>3</b><span>대단원</span></div><div class="intro-stat"><b>27</b><span>핵심 개념</span></div><div class="intro-stat"><b>1</b><span>완결된 학습 흐름</span></div><div class="intro-stat"><b>27</b><span>체험 그림</span></div></div><div class="intro-cta"><a href="#hero">개념 총정리 시작하기</a><small>스크롤하여 이동</small></div></div></section>
+<div class="hero" id="hero"><div class="hero-inner"><p class="hero-eyebrow">상무고 유환수 제작 · 고등학교 미적분Ⅱ 개념 한눈에 총정리</p><h1>수열의 극한 · 미분법 · 적분법</h1><p>3개 대단원, 27개 핵심 개념과 공식을 한 페이지에 정리했습니다. 목차에서 원하는 항목을 바로 찾아보세요.</p></div><svg class="hero-curve" viewBox="0 0 340 220" fill="none">
+    <path d="M10 200 C 80 40, 120 20, 170 110 C 220 200, 260 40, 330 10" stroke="#F4B8D6" stroke-width="2.5" opacity="0.85"/>
+    <path d="M10 170 L 330 170" stroke="#3A4B66" stroke-width="1"/>
+    <path d="M40 20 L 40 210" stroke="#3A4B66" stroke-width="1"/>
+    <circle cx="170" cy="110" r="4" fill="#F4B8D6"/>
+  </svg></div>
+<div class="mobile-jump"><a href="#ch1" style="background:#2563EB;">① 수열의 극한</a><a href="#ch2" style="background:#059669;">② 미분법</a><a href="#ch3" style="background:#7C3AED;">③ 적분법</a></div><div class="layout"><nav class="sidebar" id="sidebar"><p class="sidebar-title">목차</p><div class="toc-chapter"><div class="toc-chapter-head"><span class="toc-dot" style="background:#2563EB;"></span>Ⅰ. 수열의 극한</div><ul class="toc-list"><li><a href="#c1">#1 수열의 수렴과 발산</a></li><li><a href="#c2">#2 수열의 극한값 구하기</a></li><li><a href="#c3">#3 등비수열의 극한</a></li><li><a href="#c4">#4 급수의 수렴과 발산</a></li><li><a href="#c5">#5 등비급수</a></li><li><a href="#c6">#6 등비급수의 활용</a></li></ul></div><div class="toc-chapter"><div class="toc-chapter-head"><span class="toc-dot" style="background:#059669;"></span>Ⅱ. 미분법</div><ul class="toc-list"><li><a href="#c7">#7 지수·로그함수의 극한</a></li><li><a href="#c8">#8 지수·로그함수의 도함수</a></li><li><a href="#c9">#9 삼각함수의 덧셈정리</a></li><li><a href="#c10">#10 삼각함수의 극한</a></li><li><a href="#c11">#11 사인·코사인함수의 도함수</a></li><li><a href="#c12">#12 몫의 미분법</a></li><li><a href="#c13">#13 합성함수의 미분법</a></li><li><a href="#c14">#14 매개변수로 나타낸 함수의 미분법</a></li><li><a href="#c15">#15 음함수와 역함수의 미분법</a></li><li><a href="#c16">#16 접선의 방정식</a></li><li><a href="#c17">#17 함수의 그래프</a></li><li><a href="#c18">#18 최댓값과 최솟값</a></li><li><a href="#c19">#19 방정식과 부등식에의 활용</a></li><li><a href="#c20">#20 속도와 가속도</a></li></ul></div><div class="toc-chapter"><div class="toc-chapter-head"><span class="toc-dot" style="background:#7C3AED;"></span>Ⅲ. 적분법</div><ul class="toc-list"><li><a href="#c21">#21 여러 가지 함수의 적분</a></li><li><a href="#c22">#22 치환적분법</a></li><li><a href="#c23">#23 부분적분법</a></li><li><a href="#c24">#24 정적분과 급수의 합</a></li><li><a href="#c25">#25 도형의 넓이</a></li><li><a href="#c26">#26 입체도형의 부피</a></li><li><a href="#c27">#27 속도와 거리</a></li></ul></div></nav><main><div id="ch1" class="ch1"><div class="chapter-banner"><span class="chapter-num">Ⅰ</span><h2>수열의 극한</h2></div><p class="chapter-sub">수열과 급수가 어디로 가는지, 극한의 눈으로 정리하는 단원입니다.</p><section class="concept" id="c1"><div class="concept-head"><span class="concept-num">1</span><h3>수열의 수렴과 발산</h3></div><div class="def"><p>n→∞일 때 aₙ이 일정한 값 α에 한없이 가까워지면 <b>수렴</b>, 수렴하지 않으면 <b>발산</b>(∞, −∞, 진동)한다.</p><div class="formula">lim aₙ = α</div></div><details class="example"><summary>예제 풀어보기</summary><div class="example-body"><p><b>Q. lim (1+<span class="frac"><span class="num">(−1)ⁿ</span><span class="den">n</span></span>)의 값</b></p><p>A. <span class="frac"><span class="num">(−1)ⁿ</span><span class="den">n</span></span>은 0에 수렴 → 따라서 극한값은 1</p></div></details><div class="tip">(−1)ⁿ처럼 진동하는 수열도 발산이다.</div></section><section class="concept" id="c2"><div class="concept-head"><span class="concept-num">2</span><h3>수열의 극한값 구하기</h3></div><div class="def"><p>수렴하는 수열은 사칙연산과 극한의 순서를 바꿀 수 있다. ∞/∞ 꼴은 분모의 최고차항으로 나눈다.</p><div class="formula">lim (aₙ±bₙ)=α±β, lim aₙbₙ=αβ</div></div><details class="example"><summary>예제 풀어보기</summary><div class="example-body"><p><b>Q. lim (√(n²+2n)−n)</b></p><p>A. 유리화: <span class="frac"><span class="num">2n</span><span class="den">√(n²+2n)+n</span></span> → n으로 나누면 <span class="frac"><span class="num">2</span><span class="den">√(1+2/n)+1</span></span> → 답: 1</p></div></details><div class="tip">∞−∞ 꼴의 무리식은 유리화한다.</div></section><section class="concept" id="c3"><div class="concept-head"><span class="concept-num">3</span><h3>등비수열의 극한</h3></div><div class="def"><p>{rⁿ}은 −1&lt;r≤1일 때만 수렴한다. |r|&lt;1이면 0, r=1이면 1.</p><div class="formula">수렴 조건: −1 &lt; r ≤ 1</div></div><details class="example"><summary>예제 풀어보기</summary><div class="example-body"><p><b>Q. lim <span class="frac"><span class="num">3ⁿ+2ⁿ</span><span class="den">3ⁿ−1</span></span></b></p><p>A. 분모·분자를 3ⁿ으로 나눔 → (2/3)ⁿ→0, (1/3)ⁿ→0 → 답: 1</p></div></details><div class="tip">r=−1은 진동(발산)이다.</div></section><section class="concept" id="c4"><div class="concept-head"><span class="concept-num">4</span><h3>급수의 수렴과 발산</h3></div><div class="def"><p>부분합 Sₙ의 극한이 S이면 급수는 S에 수렴한다. 급수가 수렴하면 aₙ→0.</p><div class="formula">Σaₙ = lim Sₙ</div></div><details class="example"><summary>예제 풀어보기</summary><div class="example-body"><p><b>Q. Σ <span class="frac"><span class="num">1</span><span class="den">n(n+1)</span></span></b></p><p>A. 부분분수: <span class="frac"><span class="num">1</span><span class="den">n</span></span>−<span class="frac"><span class="num">1</span><span class="den">n+1</span></span> → Sₙ=1−<span class="frac"><span class="num">1</span><span class="den">n+1</span></span> → 답: 1</p></div></details><div class="tip">aₙ→0이어도 급수는 발산할 수 있다(Σ1/n).</div></section><section class="concept" id="c5"><div class="concept-head"><span class="concept-num">5</span><h3>등비급수</h3></div><div class="def"><p>첫째항 a≠0, 공비 r인 등비급수는 |r|&lt;1일 때 수렴한다.</p><div class="formula">S = <span class="frac"><span class="num">a</span><span class="den">1−r</span></span> (|r|&lt;1)</div></div><details class="example"><summary>예제 풀어보기</summary><div class="example-body"><p><b>Q. 순환소수 0.777…을 분수로</b></p><p>A. 0.7+0.07+… (a=0.7, r=0.1) → <span class="frac"><span class="num">0.7</span><span class="den">1−0.1</span></span> → 답: <span class="frac"><span class="num">7</span><span class="den">9</span></span></p></div></details><div class="tip">첫째항과 공비를 먼저 확인한다.</div></section><section class="concept" id="c6"><div class="concept-head"><span class="concept-num">6</span><h3>등비급수의 활용</h3></div><div class="def"><p>닮은 도형이 끝없이 반복되면 길이·넓이의 합은 등비급수이다. 닮음비가 m이면 넓이의 공비는 m².</p><div class="formula">넓이의 공비 = (닮음비)²</div></div><details class="example"><summary>예제 풀어보기</summary><div class="example-body"><p><b>Q. 한 변 1인 정사각형의 중점을 이어 반복할 때 넓이 합</b></p><p>A. 넓이의 공비는 1/2 → <span class="frac"><span class="num">1</span><span class="den">1−1/2</span></span> → 답: 2</p></div></details><div class="tip">개수가 늘어나면 공비에 개수도 곱한다.</div></section></div><div id="ch2" class="ch2"><div class="chapter-banner"><span class="chapter-num">Ⅱ</span><h2>미분법</h2></div><p class="chapter-sub">초월함수의 미분과 여러 가지 미분법, 도함수의 활용을 정리하는 단원입니다.</p><section class="concept" id="c7"><div class="concept-head"><span class="concept-num">7</span><h3>지수·로그함수의 극한</h3></div><div class="def"><p>e는 (1+x)^(1/x)의 x→0 극한이다.</p><div class="formula">x→0일 때: lim <span class="frac"><span class="num">ln(1+x)</span><span class="den">x</span></span>=1, lim <span class="frac"><span class="num">eˣ−1</span><span class="den">x</span></span>=1</div></div><details class="example"><summary>예제 풀어보기</summary><div class="example-body"><p><b>Q. lim(x→0) (1+3x)^(1/x)</b></p><p>A. {(1+3x)^(1/3x)}³ 으로 변형 → 안쪽은 e → 답: e³</p></div></details><div class="tip">괄호 안과 지수가 서로 역수인지 확인한다.</div></section><section class="concept" id="c8"><div class="concept-head"><span class="concept-num">8</span><h3>지수·로그함수의 도함수</h3></div><div class="def"><p>밑이 e일 때 도함수가 가장 간단하다.</p><div class="formula">(eˣ)′=eˣ, (aˣ)′=aˣln a, (ln x)′=<span class="frac"><span class="num">1</span><span class="den">x</span></span></div></div><details class="example"><summary>예제 풀어보기</summary><div class="example-body"><p><b>Q. y=x·eˣ 의 도함수</b></p><p>A. 곱의 미분법 → eˣ+x·eˣ → 답: (x+1)eˣ</p></div></details><div class="tip">(log_a x)′에는 ln a가 분모에 붙는다.</div></section><section class="concept" id="c9"><div class="concept-head"><span class="concept-num">9</span><h3>삼각함수의 덧셈정리</h3></div><div class="def"><p>두 각의 합·차의 삼각함수를 각각의 삼각함수로 나타낸다.</p><div class="formula">sin(α±β)=sinα cosβ±cosα sinβ<br>cos(α±β)=cosα cosβ∓sinα sinβ</div></div><details class="example"><summary>예제 풀어보기</summary><div class="example-body"><p><b>Q. sin 75°의 값</b></p><p>A. sin(45°+30°) → <span class="frac"><span class="num">√2</span><span class="den">2</span></span>·<span class="frac"><span class="num">√3</span><span class="den">2</span></span>+<span class="frac"><span class="num">√2</span><span class="den">2</span></span>·<span class="frac"><span class="num">1</span><span class="den">2</span></span> → 답: <span class="frac"><span class="num">√6+√2</span><span class="den">4</span></span></p></div></details><div class="tip">tan(α+β)의 분모는 1−tanα tanβ.</div></section><section class="concept" id="c10"><div class="concept-head"><span class="concept-num">10</span><h3>삼각함수의 극한</h3></div><div class="def"><p>각의 단위가 라디안일 때 성립한다.</p><div class="formula">lim(x→0) <span class="frac"><span class="num">sin x</span><span class="den">x</span></span>=1, lim <span class="frac"><span class="num">tan x</span><span class="den">x</span></span>=1</div></div><details class="example"><summary>예제 풀어보기</summary><div class="example-body"><p><b>Q. lim <span class="frac"><span class="num">1−cos x</span><span class="den">x²</span></span></b></p><p>A. 분모·분자에 (1+cos x) → <span class="frac"><span class="num">sin²x</span><span class="den">x²</span></span>·<span class="frac"><span class="num">1</span><span class="den">1+cos x</span></span> → 답: <span class="frac"><span class="num">1</span><span class="den">2</span></span></p></div></details><div class="tip">1−cos x는 (1+cos x)를 곱해 변형한다.</div></section><section class="concept" id="c11"><div class="concept-head"><span class="concept-num">11</span><h3>사인·코사인함수의 도함수</h3></div><div class="def"><p>사인의 도함수는 코사인, 코사인의 도함수는 −사인이다.</p><div class="formula">(sin x)′=cos x, (cos x)′=−sin x</div></div><details class="example"><summary>예제 풀어보기</summary><div class="example-body"><p><b>Q. y=sin x cos x 의 도함수</b></p><p>A. 곱의 미분법 → cos²x−sin²x → 답: cos 2x</p></div></details><div class="tip">코사인 미분의 부호에 주의.</div></section><section class="concept" id="c12"><div class="concept-head"><span class="concept-num">12</span><h3>몫의 미분법</h3></div><div class="def"><p>분수 꼴 함수의 미분. 이를 이용해 tan, sec 등도 미분한다.</p><div class="formula">(<span class="frac"><span class="num">f</span><span class="den">g</span></span>)′=<span class="frac"><span class="num">f′g−fg′</span><span class="den">g²</span></span><br>(tan x)′=sec²x</div></div><details class="example"><summary>예제 풀어보기</summary><div class="example-body"><p><b>Q. y=<span class="frac"><span class="num">x</span><span class="den">x+1</span></span> 의 도함수</b></p><p>A. <span class="frac"><span class="num">1·(x+1)−x·1</span><span class="den">(x+1)²</span></span> → 분자를 정리 → 답: <span class="frac"><span class="num">1</span><span class="den">(x+1)²</span></span></p></div></details><div class="tip">분자의 순서: 위 미분이 먼저.</div></section><section class="concept" id="c13"><div class="concept-head"><span class="concept-num">13</span><h3>합성함수의 미분법</h3></div><div class="def"><p>겉함수를 미분하고 속함수의 도함수를 곱한다.</p><div class="formula">{f(g(x))}′=f′(g(x))g′(x)</div></div><details class="example"><summary>예제 풀어보기</summary><div class="example-body"><p><b>Q. y=(x²+1)⁵ 의 도함수</b></p><p>A. 겉: 5u⁴, 속: 2x → 5(x²+1)⁴·2x → 답: 10x(x²+1)⁴</p></div></details><div class="tip">속미분을 빠뜨리지 않는다.</div></section><section class="concept" id="c14"><div class="concept-head"><span class="concept-num">14</span><h3>매개변수로 나타낸 함수의 미분법</h3></div><div class="def"><p>x=f(t), y=g(t)이면 dy/dx는 각각 t로 미분한 비이다.</p><div class="formula"><span class="frac"><span class="num">dy</span><span class="den">dx</span></span>=<span class="frac"><span class="num">g′(t)</span><span class="den">f′(t)</span></span> (f′(t)≠0)</div></div><details class="example"><summary>예제 풀어보기</summary><div class="example-body"><p><b>Q. x=2t, y=t²+1, t=1에서 기울기</b></p><p>A. dx/dt=2, dy/dt=2t → dy/dx=t → 답: 1</p></div></details><div class="tip">분모가 x의 미분이다.</div></section><section class="concept" id="c15"><div class="concept-head"><span class="concept-num">15</span><h3>음함수와 역함수의 미분법</h3></div><div class="def"><p>음함수는 y를 x의 함수로 보고 양변을 미분한다. 역함수의 미분계수는 원함수의 역수이다.</p><div class="formula">(f⁻¹)′(b)=<span class="frac"><span class="num">1</span><span class="den">f′(a)</span></span> (f(a)=b, f′(a)≠0)</div></div><details class="example"><summary>예제 풀어보기</summary><div class="example-body"><p><b>Q. x²+y²=25, 점 (3,4)의 기울기</b></p><p>A. 2x+2y·y′=0 → y′=−x/y → 답: −<span class="frac"><span class="num">3</span><span class="den">4</span></span></p></div></details><div class="tip">y²을 x로 미분하면 2y·dy/dx.</div></section><section class="concept" id="c16"><div class="concept-head"><span class="concept-num">16</span><h3>접선의 방정식</h3></div><div class="def"><p>x=a에서의 미분계수가 접선의 기울기이다.</p><div class="formula">y−f(a)=f′(a)(x−a)</div></div><details class="example"><summary>예제 풀어보기</summary><div class="example-body"><p><b>Q. y=eˣ에 원점에서 그은 접선</b></p><p>A. 접점 (t, eᵗ): y−eᵗ=eᵗ(x−t) → (0,0) 대입하면 t=1 → 답: y=ex</p></div></details><div class="tip">밖의 점에서 그은 접선은 접점을 (t, f(t))로 둔다.</div></section><section class="concept" id="c17"><div class="concept-head"><span class="concept-num">17</span><h3>함수의 그래프</h3></div><div class="def"><p>f′로 증가·감소와 극값을, f″로 오목·볼록과 변곡점을 판단한다.</p><div class="formula">f″&gt;0 아래로 볼록, f″&lt;0 위로 볼록</div></div><details class="example"><summary>예제 풀어보기</summary><div class="example-body"><p><b>Q. y=xe⁻ˣ의 변곡점</b></p><p>A. y′=(1−x)e⁻ˣ → y″=(x−2)e⁻ˣ, x=2에서 부호 변화 → 답: (2, 2e⁻²)</p></div></details><div class="tip">f″=0이어도 부호가 안 바뀌면 변곡점이 아니다.</div></section><section class="concept" id="c18"><div class="concept-head"><span class="concept-num">18</span><h3>최댓값과 최솟값</h3></div><div class="def"><p>닫힌구간에서는 극값과 양 끝값을 비교한다.</p><div class="formula">max·min ∈ {극값, f(a), f(b)}</div></div><details class="example"><summary>예제 풀어보기</summary><div class="example-body"><p><b>Q. x−ln x의 최솟값 (x&gt;0)</b></p><p>A. f′=1−1/x=0 → x=1 → 감소 후 증가 → 답: 1</p></div></details><div class="tip">끝값을 반드시 확인한다.</div></section><section class="concept" id="c19"><div class="concept-head"><span class="concept-num">19</span><h3>방정식과 부등식에의 활용</h3></div><div class="def"><p>실근의 개수는 그래프와 x축의 교점 수, 부등식은 최솟값의 부호로 판단한다.</p><div class="formula">f(x)≥0 ⇔ (f의 최솟값)≥0</div></div><details class="example"><summary>예제 풀어보기</summary><div class="example-body"><p><b>Q. 모든 x에서 eˣ≥x+1 증명</b></p><p>A. f=eˣ−x−1, f′=eˣ−1 → x=0에서 최솟값 0 → 답: f(x)≥0</p></div></details><div class="tip">f(x)=k는 y=f(x)와 y=k의 교점.</div></section><section class="concept" id="c20"><div class="concept-head"><span class="concept-num">20</span><h3>속도와 가속도</h3></div><div class="def"><p>평면 위의 점 P(x(t), y(t))의 속도와 가속도.</p><div class="formula">v=(x′,y′), a=(x″,y″), 속력=√(x′²+y′²)</div></div><details class="example"><summary>예제 풀어보기</summary><div class="example-body"><p><b>Q. x=t², y=2t, t=1의 속력</b></p><p>A. v=(2t, 2) → v=(2, 2) → 답: 2√2</p></div></details><div class="tip">속력은 속도의 크기다.</div></section></div><div id="ch3" class="ch3"><div class="chapter-banner"><span class="chapter-num">Ⅲ</span><h2>적분법</h2></div><p class="chapter-sub">여러 가지 적분법과 정적분의 활용을 정리하는 단원입니다.</p><section class="concept" id="c21"><div class="concept-head"><span class="concept-num">21</span><h3>여러 가지 함수의 적분</h3></div><div class="def"><p>미분의 역과정이다. C는 적분상수.</p><div class="formula">∫<span class="frac"><span class="num">1</span><span class="den">x</span></span>dx=ln|x|+C, ∫eˣdx=eˣ+C<br>∫sin x dx=−cos x+C</div></div><details class="example"><summary>예제 풀어보기</summary><div class="example-body"><p><b>Q. ∫₀¹ (eˣ+1)dx</b></p><p>A. [eˣ+x]₀¹ → (e+1)−1 → 답: e</p></div></details><div class="tip">∫cos x dx=sin x+C.</div></section><section class="concept" id="c22"><div class="concept-head"><span class="concept-num">22</span><h3>치환적분법</h3></div><div class="def"><p>g(x)=t로 놓고 적분한다. 정적분은 구간도 바꾼다.</p><div class="formula">∫f(g(x))g′(x)dx=∫f(t)dt</div></div><details class="example"><summary>예제 풀어보기</summary><div class="example-body"><p><b>Q. ∫₀¹ 2x(x²+1)³dx</b></p><p>A. t=x²+1, t: 1→2 → ∫₁² t³dt → 답: <span class="frac"><span class="num">15</span><span class="den">4</span></span></p></div></details><div class="tip">∫f′/f dx=ln|f|+C.</div></section><section class="concept" id="c23"><div class="concept-head"><span class="concept-num">23</span><h3>부분적분법</h3></div><div class="def"><p>곱의 미분법을 거꾸로 사용한다.</p><div class="formula">∫uv′dx=uv−∫u′v dx</div></div><details class="example"><summary>예제 풀어보기</summary><div class="example-body"><p><b>Q. ∫₀¹ xeˣdx</b></p><p>A. u=x, v′=eˣ → [xeˣ]−∫eˣdx → 답: 1</p></div></details><div class="tip">미분할 것 u는 로그→다항→삼각→지수 순.</div></section><section class="concept" id="c24"><div class="concept-head"><span class="concept-num">24</span><h3>정적분과 급수의 합</h3></div><div class="def"><p>구간을 n등분한 직사각형 넓이의 합의 극한이 정적분이다.</p><div class="formula">n→∞일 때: lim Σf(a+kΔx)Δx=∫ₐᵇf(x)dx, Δx=<span class="frac"><span class="num">b−a</span><span class="den">n</span></span> (k=1,…,n)</div></div><details class="example"><summary>예제 풀어보기</summary><div class="example-body"><p><b>Q. lim Σ<span class="frac"><span class="num">k</span><span class="den">n²</span></span></b></p><p>A. <span class="frac"><span class="num">1</span><span class="den">n</span></span>Σ<span class="frac"><span class="num">k</span><span class="den">n</span></span> → ∫₀¹x dx → 답: <span class="frac"><span class="num">1</span><span class="den">2</span></span></p></div></details><div class="tip">k/n→x, 1/n→dx.</div></section><section class="concept" id="c25"><div class="concept-head"><span class="concept-num">25</span><h3>도형의 넓이</h3></div><div class="def"><p>곡선과 x축, 또는 두 곡선 사이의 넓이.</p><div class="formula">S=∫ₐᵇ|f(x)−g(x)|dx</div></div><details class="example"><summary>예제 풀어보기</summary><div class="example-body"><p><b>Q. y=eˣ, x=0, x=1, x축의 넓이</b></p><p>A. ∫₀¹eˣdx → [eˣ]₀¹ → 답: e−1</p></div></details><div class="tip">x축 아래 부분은 부호를 바꾼다.</div></section><section class="concept" id="c26"><div class="concept-head"><span class="concept-num">26</span><h3>입체도형의 부피</h3></div><div class="def"><p>x에서의 단면 넓이 S(x)를 적분한다.</p><div class="formula">V=∫ₐᵇS(x)dx</div></div><details class="example"><summary>예제 풀어보기</summary><div class="example-body"><p><b>Q. 밑면 y=√x (0≤x≤4), 단면이 정사각형</b></p><p>A. S(x)=(√x)²=x → ∫₀⁴x dx → 답: 8</p></div></details><div class="tip">단면의 모양부터 식으로 세운다.</div></section><section class="concept" id="c27"><div class="concept-head"><span class="concept-num">27</span><h3>속도와 거리</h3></div><div class="def"><p>점이 움직인 거리는 속력의 적분, 곡선의 길이도 같은 꼴이다.</p><div class="formula">s=∫√(x′²+y′²)dt, l=∫√(1+f′²)dx</div></div><details class="example"><summary>예제 풀어보기</summary><div class="example-body"><p><b>Q. y=<span class="frac"><span class="num">2</span><span class="den">3</span></span>x^(3/2), 0≤x≤3의 길이</b></p><p>A. y′=√x → ∫₀³√(1+x)dx → 답: <span class="frac"><span class="num">14</span><span class="den">3</span></span></p></div></details><div class="tip">위치의 변화량과 거리는 다르다.</div></section></div></main></div>
+<script>
+  const sections = document.querySelectorAll('.concept');
+  const links = document.querySelectorAll('.toc-list a');
+  const linkMap = {};
+  links.forEach(l => linkMap[l.getAttribute('href').slice(1)] = l);
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      const link = linkMap[entry.target.id];
+      if(!link) return;
+      if(entry.isIntersecting){
+        links.forEach(l => l.classList.remove('active'));
+        link.classList.add('active');
+      }
+    });
+  }, { rootMargin: '-15% 0px -70% 0px', threshold: 0 });
+
+  sections.forEach(s => observer.observe(s));
+
+  const revealTargets = document.querySelectorAll('.concept, .chapter-banner, .chapter-sub');
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        entry.target.classList.add('in-view');
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.06 });
+
+  revealTargets.forEach(t => revealObserver.observe(t));
+
+  const progressBar = document.getElementById('scroll-progress');
+  function updateProgress(){
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+    progressBar.style.width = pct + '%';
+  }
+  window.addEventListener('scroll', updateProgress, { passive:true });
+  updateProgress();
+
+  document.querySelectorAll('details.example').forEach(d => {
+    d.addEventListener('toggle', () => {
+      if(d.open){
+        const body = d.querySelector('.example-body');
+        body.classList.remove('fade-in');
+        void body.offsetWidth;
+        body.classList.add('fade-in');
+      }
+    });
+  });
+
+
+  </script><script>
+/* ================= BRILLIANT LAYER (added) ================= */
+(function(){
+'use strict';
+var NS='http://www.w3.org/2000/svg';
+var LABS={};
+function chOf(n){ return n<=6?1:n<=20?2:3; }
+
+function $(s,r){ return (r||document).querySelector(s); }
+function $$(s,r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); }
+function setA(e,a){
+  if(!a) return e;
+  for(var k in a){
+    var v=a[k];
+    if(k==='text') e.textContent=v;
+    else if(k==='html') e.innerHTML=v;
+    else if(k.slice(0,2)==='on') e.addEventListener(k.slice(2),v);
+    else e.setAttribute(k,v);
+  }
+  return e;
+}
+function addKids(e,kids){
+  for(var i=0;i<kids.length;i++){
+    var c=kids[i];
+    if(c==null||c===false) continue;
+    if(Array.isArray(c)) addKids(e,c);
+    else e.appendChild(typeof c==='object'?c:document.createTextNode(String(c)));
+  }
+}
+function E(tag,a){ var e=document.createElement(tag); setA(e,a); addKids(e,Array.prototype.slice.call(arguments,2)); return e; }
+function S(tag,a,parent){ var e=document.createElementNS(NS,tag); setA(e,a); if(parent) parent.appendChild(e); return e; }
+
+/* ---------- math helpers ---------- */
+function gcd(a,b){ a=Math.abs(a); b=Math.abs(b); while(b){ var t=a%b; a=b; b=t; } return a; }
+function cl(v,a,b){ return Math.max(a,Math.min(b,v)); }
+function sup(n){ return String(n).replace(/[0-9]/g,function(d){ return '⁰¹²³⁴⁵⁶⁷⁸⁹'.charAt(+d); }).replace('-','⁻'); }
+function fx(x,d){ if(d===undefined) d=1; var p=Math.pow(10,d); var v=Math.round(x*p)/p; if(Object.is(v,-0)) v=0; return v.toFixed(d).replace('-','−'); }
+function ms(n){ return String(n).replace('-','−'); }
+function fracH(n,d){ return '<span class="frac"><span class="num">'+n+'</span><span class="den">'+d+'</span></span>'; }
+function fracS(n,d){ if(d<0){ n=-n; d=-d; } var g=gcd(n,d)||1; n/=g; d/=g; return d===1?ms(n):ms(n)+'/'+d; }
+function fracR(n,d){ /* reduced fraction as html (frac) or integer */ if(d<0){ n=-n; d=-d; } var g=gcd(n,d)||1; n/=g; d/=g; if(d===1) return ms(n); return (n<0?'−':'')+fracH(Math.abs(n),d); }
+function poly(cs,names){
+  var out='';
+  cs.forEach(function(c,i){
+    if(c===0) return;
+    var nm=names[i], ab=Math.abs(c), body=(ab===1&&nm)?nm:(ab+nm);
+    if(!out) out=(c<0?'−':'')+body; else out+=(c<0?' − ':' + ')+body;
+  });
+  return out||'0';
+}
+function shuffle(a){ a=a.slice(); for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+function rnd(a,b){ return a+Math.floor(Math.random()*(b-a+1)); }
+function dist(p,q){ return Math.hypot(p[0]-q[0],p[1]-q[1]); }
+function lineEnds(a,b,c,R){
+  var pts=[];
+  if(Math.abs(b)>1e-9){ [-R,R].forEach(function(x){ var y=(c-a*x)/b; if(Math.abs(y)<=R+1e-9) pts.push([x,y]); }); }
+  if(Math.abs(a)>1e-9){ [-R,R].forEach(function(y){ var x=(c-b*y)/a; if(Math.abs(x)<=R+1e-9) pts.push([x,y]); }); }
+  if(pts.length<2) return null;
+  var best=[pts[0],pts[1]], bd=dist(pts[0],pts[1]);
+  for(var i=0;i<pts.length;i++) for(var j=i+1;j<pts.length;j++){ var d=dist(pts[i],pts[j]); if(d>bd){ bd=d; best=[pts[i],pts[j]]; } }
+  return best;
+}
+function expand(n,d){
+  var ip=Math.floor(n/d), r=n%d, seen={}, digs=[];
+  while(r!==0 && seen[r]===undefined && digs.length<120){ seen[r]=digs.length; r*=10; digs.push(Math.floor(r/d)); r%=d; }
+  if(r===0) return {ip:ip,pre:digs,rep:[]};
+  var s=seen[r]; return {ip:ip,pre:digs.slice(0,s),rep:digs.slice(s)};
+}
+
+/* ---------- pointer drag ---------- */
+function ptOf(svg,e){
+  var r=svg.getBoundingClientRect(), vb=svg.viewBox.baseVal;
+  return {x:vb.x+(e.clientX-r.left)*vb.width/(r.width||1), y:vb.y+(e.clientY-r.top)*vb.height/(r.height||1)};
+}
+function drag(svg,el,fn){
+  el.classList.add('drag-handle');
+  var on=false;
+  el.addEventListener('pointerdown',function(e){ on=true; try{ el.setPointerCapture(e.pointerId); }catch(_){} e.preventDefault(); });
+  el.addEventListener('pointermove',function(e){ if(!on) return; var p=ptOf(svg,e); fn(p.x,p.y); e.preventDefault(); });
+  var off=function(){ on=false; };
+  el.addEventListener('pointerup',off); el.addEventListener('pointercancel',off); el.addEventListener('lostpointercapture',off);
+}
+function handle(parent,x,y,label,dx,dy){
+  var g=S('g',{},parent);
+  S('circle',{r:17,fill:'transparent'},g);
+  var c=S('circle',{r:6.5,fill:'currentColor',stroke:'#fff','stroke-width':2},g);
+  var t=label?S('text',{'font-size':13,'font-weight':700,fill:'currentColor','text-anchor':'middle','pointer-events':'none',x:dx||0,y:dy===undefined?-12:dy,text:label},g):null;
+  g.set=function(px,py){ g.setAttribute('transform','translate('+px+','+py+')'); g.x=px; g.y=py; };
+  g.set(x,y);
+  return g;
+}
+
+/* ---------- lab factory ---------- */
+function makeLab(root,n,badge){
+  var c=chOf(n);
+  root.className='concept-figure is-live lab';
+  root.setAttribute('style','color:var(--c'+c+');--accent-ui:var(--c'+c+');--soft-ui:var(--c'+c+'-soft);');
+  var L={root:root,n:n,c:c};
+  root.appendChild(E('span',{class:'live-badge',text:badge}));
+  L.svg=function(vb,label){ var s=S('svg',{viewBox:vb,role:'img','aria-label':label||'인터랙티브 그림'}); root.appendChild(s); return s; };
+  L.ctrl=function(){ var d=E('div',{class:'figure-controls'}); root.appendChild(d); return d; };
+  L.slider=function(parent,label,min,max,step,val,cb,fmt){
+    var lab=E('label'), t=E('span',{text:label}), inp=E('input',{type:'range',min:min,max:max,step:step,value:val}), v=E('span',{class:'live-val'});
+    fmt=fmt||function(x){ return ms(x); };
+    function upd(){ v.textContent=fmt(parseFloat(inp.value)); }
+    inp.addEventListener('input',function(){ upd(); cb(parseFloat(inp.value)); });
+    lab.appendChild(t); lab.appendChild(inp); lab.appendChild(v); parent.appendChild(lab); upd();
+    return {el:inp,get:function(){ return parseFloat(inp.value); },set:function(x){ inp.value=x; upd(); }};
+  };
+  L.btn=function(parent,text,ghost,cb){ var b=E('button',{class:'sim-btn'+(ghost?' ghost':''),type:'button',text:text}); b.addEventListener('click',cb); parent.appendChild(b); return b; };
+  L.tabs=function(names,cb,start){
+    var wrap=E('div',{class:'tabs',role:'group'}); var bs=[];
+    names.forEach(function(nm,i){
+      var b=E('button',{type:'button',class:'tab','aria-pressed':String(i===(start||0)),text:nm});
+      b.addEventListener('click',function(){ bs.forEach(function(x,j){ x.setAttribute('aria-pressed',String(j===i)); }); cb(i); });
+      bs.push(b); wrap.appendChild(b);
+    });
+    root.appendChild(wrap); wrap.pick=function(i){ bs.forEach(function(x,j){ x.setAttribute('aria-pressed',String(j===i)); }); };
+    return wrap;
+  };
+  L.out=function(){ var p=E('p',{class:'live-readout','aria-live':'polite'}); root.appendChild(p); return p; };
+  L.hint=function(text){ var p=E('p',{class:'drag-hint',text:text}); root.appendChild(p); return p; };
+  L.lights=function(names){
+    var wrap=E('div',{class:'lights'}); var items=names.map(function(nm){ var s=E('span',{class:'light',text:nm}); wrap.appendChild(s); return s; });
+    root.appendChild(wrap);
+    return {set:function(i,on){ items[i].classList.toggle('on',!!on); },items:items};
+  };
+  L.stepper=function(problems){
+    var tabsW=null, cur=0, k=0;
+    var box=E('div',{class:'stepbox','aria-live':'polite'});
+    var bar=E('div',{class:'figure-controls'});
+    function show(){
+      var p=problems[cur]; box.innerHTML='';
+      box.appendChild(E('div',{class:'step-title',html:p.title}));
+      for(var i=0;i<k;i++){
+        var s=p.steps[i];
+        var line=E('div',{class:'step-line'+(i===k-1?' new':'')});
+        line.appendChild(E('span',{class:'step-no',text:String(i+1)}));
+        var body=E('div',{class:'step-body'},E('div',{html:s.h}));
+        if(s.n) body.appendChild(E('div',{class:'step-note',html:s.n}));
+        line.appendChild(body); box.appendChild(line);
+      }
+      next.disabled=k>=p.steps.length;
+      next.textContent=k===0?'풀이 시작':(k>=p.steps.length?'풀이 끝':'다음 단계');
+    }
+    if(problems.length>1){
+      tabsW=L.tabs(problems.map(function(p){ return p.name; }),function(i){ cur=i; k=0; show(); });
+    }
+    root.appendChild(box); root.appendChild(bar);
+    var next=L.btn(bar,'풀이 시작',false,function(){ if(k<problems[cur].steps.length){ k++; show(); } });
+    L.btn(bar,'처음부터',true,function(){ k=0; show(); });
+    show();
+    return {reset:function(){ k=0; show(); }};
+  };
+  return L;
+}
+function lab(n,badge,fn){ LABS['c'+n]={badge:badge,fn:fn}; }
+
+
+var DATA={"1": {"m": "s", "e": "Math.pow(-1,x)*k/x+1", "k": [0, 4, 2], "x": [1, 30], "st": ["lim (1+<span class=\"frac\"><span class=\"num\">(−1)ⁿ</span><span class=\"den\">n</span></span>)의 값", "<span class=\"frac\"><span class=\"num\">(−1)ⁿ</span><span class=\"den\">n</span></span>은 0에 수렴", "따라서 극한값은 1"]}, "2": {"m": "s", "e": "(k*x*x+1)/(x*x+x)", "k": [-3, 5, 2], "x": [1, 30], "st": ["lim (√(n²+2n)−n)", "유리화: <span class=\"frac\"><span class=\"num\">2n</span><span class=\"den\">√(n²+2n)+n</span></span>", "n으로 나누면 <span class=\"frac\"><span class=\"num\">2</span><span class=\"den\">√(1+2/n)+1</span></span>", "답: 1"]}, "3": {"m": "s", "e": "Math.pow(k,x)", "k": [-1.2, 1.2, 0.8], "x": [1, 30], "st": ["lim <span class=\"frac\"><span class=\"num\">3ⁿ+2ⁿ</span><span class=\"den\">3ⁿ−1</span></span>", "분모·분자를 3ⁿ으로 나눔", "(2/3)ⁿ→0, (1/3)ⁿ→0", "답: 1"]}, "4": {"m": "S", "e": "1/Math.pow(x,k)", "k": [0.5, 3, 2], "x": [1, 40], "st": ["Σ <span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">n(n+1)</span></span>", "부분분수: <span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">n</span></span>−<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">n+1</span></span>", "Sₙ=1−<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">n+1</span></span>", "답: 1"]}, "5": {"m": "S", "e": "Math.pow(k,x-1)", "k": [-0.9, 0.9, 0.5], "x": [1, 30], "st": ["순환소수 0.777…을 분수로", "0.7+0.07+… (a=0.7, r=0.1)", "<span class=\"frac\"><span class=\"num\">0.7</span><span class=\"den\">1−0.1</span></span>", "답: <span class=\"frac\"><span class=\"num\">7</span><span class=\"den\">9</span></span>"]}, "6": {"m": "S", "e": "Math.pow(k*k,x-1)", "k": [0.1, 0.9, 0.5], "x": [1, 15], "st": ["한 변 1인 정사각형의 중점을 이어 반복할 때 넓이 합", "넓이의 공비는 1/2", "<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">1−1/2</span></span>", "답: 2"]}, "7": {"m": "f", "e": "Math.pow(1+k*x,1/x)", "k": [0.5, 2, 1], "x": [0.02, 3], "st": ["lim(x→0) (1+3x)^(1/x)", "{(1+3x)^(1/3x)}³ 으로 변형", "안쪽은 e", "답: e³"]}, "8": {"m": "f", "e": "k*Math.log(x)", "k": [-3, 3, 1], "x": [0.2, 5], "st": ["y=x·eˣ 의 도함수", "곱의 미분법", "eˣ+x·eˣ", "답: (x+1)eˣ"]}, "9": {"m": "f", "e": "Math.sin(x+k)", "k": [-3.14, 3.14, 0.79], "x": [-3.14, 3.14], "st": ["sin 75°의 값", "sin(45°+30°)", "<span class=\"frac\"><span class=\"num\">√2</span><span class=\"den\">2</span></span>·<span class=\"frac\"><span class=\"num\">√3</span><span class=\"den\">2</span></span>+<span class=\"frac\"><span class=\"num\">√2</span><span class=\"den\">2</span></span>·<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span>", "답: <span class=\"frac\"><span class=\"num\">√6+√2</span><span class=\"den\">4</span></span>"]}, "10": {"m": "f", "e": "Math.sin(k*x)/x", "k": [1, 5, 1], "x": [0.02, 6], "st": ["lim <span class=\"frac\"><span class=\"num\">1−cos x</span><span class=\"den\">x²</span></span>", "분모·분자에 (1+cos x)", "<span class=\"frac\"><span class=\"num\">sin²x</span><span class=\"den\">x²</span></span>·<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">1+cos x</span></span>", "답: <span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span>"]}, "11": {"m": "f", "e": "k*Math.sin(x)", "k": [-3, 3, 1], "x": [-6.28, 6.28], "st": ["y=sin x cos x 의 도함수", "곱의 미분법", "cos²x−sin²x", "답: cos 2x"]}, "12": {"m": "f", "e": "(x+k)/(x*x+1)", "k": [-3, 3, 0], "x": [-5, 5], "st": ["y=<span class=\"frac\"><span class=\"num\">x</span><span class=\"den\">x+1</span></span> 의 도함수", "<span class=\"frac\"><span class=\"num\">1·(x+1)−x·1</span><span class=\"den\">(x+1)²</span></span>", "분자를 정리", "답: <span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">(x+1)²</span></span>"]}, "13": {"m": "f", "e": "Math.sin(k*x*x)", "k": [0.1, 2, 0.5], "x": [-3, 3], "st": ["y=(x²+1)⁵ 의 도함수", "겉: 5u⁴, 속: 2x", "5(x²+1)⁴·2x", "답: 10x(x²+1)⁴"]}, "14": {"m": "p", "e": "[k*Math.cos(x),2*Math.sin(x)]", "k": [0.5, 4, 3], "x": [0, 6.28], "st": ["x=2t, y=t²+1, t=1에서 기울기", "dx/dt=2, dy/dt=2t", "dy/dx=t", "답: 1"]}, "15": {"m": "f", "e": "Math.cbrt(x-k)", "k": [-2, 2, 0], "x": [-4, 4], "st": ["x²+y²=25, 점 (3,4)의 기울기", "2x+2y·y′=0", "y′=−x/y", "답: −<span class=\"frac\"><span class=\"num\">3</span><span class=\"den\">4</span></span>"]}, "16": {"m": "f", "e": "Math.exp(x)*k", "k": [0.2, 2, 1], "x": [-3, 2], "st": ["y=eˣ에 원점에서 그은 접선", "접점 (t, eᵗ): y−eᵗ=eᵗ(x−t)", "(0,0) 대입하면 t=1", "답: y=ex"]}, "17": {"m": "f", "e": "x*Math.exp(-k*x)", "k": [0.3, 2, 1], "x": [-1, 6], "st": ["y=xe⁻ˣ의 변곡점", "y′=(1−x)e⁻ˣ", "y″=(x−2)e⁻ˣ, x=2에서 부호 변화", "답: (2, 2e⁻²)"]}, "18": {"m": "f", "e": "x+k*Math.cos(x)", "k": [0, 3, 2], "x": [0, 6.28], "st": ["x−ln x의 최솟값 (x&gt;0)", "f′=1−1/x=0 → x=1", "감소 후 증가", "답: 1"]}, "19": {"m": "f", "e": "Math.exp(x)-x-k", "k": [0, 4, 2], "x": [-3, 2.5], "st": ["모든 x에서 eˣ≥x+1 증명", "f=eˣ−x−1, f′=eˣ−1", "x=0에서 최솟값 0", "답: f(x)≥0"]}, "20": {"m": "p", "e": "[x,k*x-x*x/2]", "k": [1, 4, 3], "x": [0, 6], "st": ["x=t², y=2t, t=1의 속력", "v=(2t, 2)", "v=(2, 2)", "답: 2√2"]}, "21": {"m": "i", "e": "k*Math.sin(x)", "k": [-2, 2, 1], "x": [0, 6.28], "st": ["∫₀¹ (eˣ+1)dx", "[eˣ+x]₀¹", "(e+1)−1", "답: e"]}, "22": {"m": "i", "e": "2*x*Math.cos(k*x*x)", "k": [0.2, 1.5, 1], "x": [0, 3], "st": ["∫₀¹ 2x(x²+1)³dx", "t=x²+1, t: 1→2", "∫₁² t³dt", "답: <span class=\"frac\"><span class=\"num\">15</span><span class=\"den\">4</span></span>"]}, "23": {"m": "i", "e": "x*Math.exp(-k*x)", "k": [0.2, 2, 1], "x": [0, 5], "st": ["∫₀¹ xeˣdx", "u=x, v′=eˣ", "[xeˣ]−∫eˣdx", "답: 1"]}, "24": {"m": "r", "e": "x*x", "k": [2, 60, 8], "x": [0, 2], "st": ["lim Σ<span class=\"frac\"><span class=\"num\">k</span><span class=\"den\">n²</span></span>", "<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">n</span></span>Σ<span class=\"frac\"><span class=\"num\">k</span><span class=\"den\">n</span></span>", "∫₀¹x dx", "답: <span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span>"]}, "25": {"m": "i", "e": "Math.abs(k*Math.sin(x))", "k": [0.5, 3, 1], "x": [0, 6.28], "st": ["y=eˣ, x=0, x=1, x축의 넓이", "∫₀¹eˣdx", "[eˣ]₀¹", "답: e−1"]}, "26": {"m": "i", "e": "k*x", "k": [0.5, 3, 1], "x": [0, 3], "st": ["밑면 y=√x (0≤x≤4), 단면이 정사각형", "S(x)=(√x)²=x", "∫₀⁴x dx", "답: 8"]}, "27": {"m": "p", "e": "[k*Math.cos(x),k*Math.sin(x)]", "k": [1, 3, 2], "x": [0, 6.28], "st": ["y=<span class=\"frac\"><span class=\"num\">2</span><span class=\"den\">3</span></span>x^(3/2), 0≤x≤3의 길이", "y′=√x", "∫₀³√(1+x)dx", "답: <span class=\"frac\"><span class=\"num\">14</span><span class=\"den\">3</span></span>"]}};
+function area(f,a,b){ var h=(b-a)/300,s=0; for(var i=0;i<300;i++) s+=f(a+(i+.5)*h)*h; return s; }
+function f4(v){ return isFinite(v)?String(+v.toFixed(4)):'—'; }
+Object.keys(DATA).forEach(function(n){
+ var d=DATA[n];
+ lab(+n,'그래프를 직접 움직여 보세요',function(L){
+  var F=new Function('x','k','return '+d.e), a=d.x[0], b=d.x[1], p=.6, K=d.k[2], timer;
+  var seq=d.m==='s'||d.m==='S';
+  var svg=L.svg('0 0 380 220','그래프'), bg=S('g',{},svg), h=handle(svg,0,0), ctrl=L.ctrl();
+  var sl=L.slider(ctrl,d.m==='r'?'분할 수 n':'k',d.k[0],d.k[1],d.m==='r'?1:0.01,K,function(v){ K=v; draw(); },f4);
+  L.btn(ctrl,'▶ 자동 재생',false,function(){ clearInterval(timer); var i=0; timer=setInterval(function(){ p=i/60; if(d.m==='r'){ sl.set(2+i); K=2+i; } draw(); if(++i>(d.m==='r'?58:60)) clearInterval(timer); },60); });
+  var out=L.out(); L.hint('점을 좌우로 끌어보세요');
+  var X,Y;
+  function draw(){
+    var pts=[],i,sum=0;
+    if(seq){ for(i=a;i<=b;i++){ var v=F(i,K); sum+=v; pts.push([i,d.m==='S'?sum:v]); } }
+    else for(i=0;i<=200;i++){ var x=a+(b-a)*i/200; pts.push(d.m==='p'?F(x,K):[x,F(x,K)]); }
+    var xs=pts.map(function(q){return q[0];}), ys=pts.map(function(q){return q[1];}).filter(isFinite);
+    var x0=Math.min.apply(0,xs), x1=Math.max.apply(0,xs), y0=Math.max(-20,Math.min.apply(0,ys.concat(0))), y1=Math.min(20,Math.max.apply(0,ys.concat(1)));
+    X=function(x){ return 20+340*(x-x0)/(x1-x0||1); }; Y=function(y){ return 200-180*(y-y0)/(y1-y0||1); };
+    bg.innerHTML='';
+    function line(u,v,s,t,o,w){ S('line',{x1:u,y1:v,x2:s,y2:t,stroke:'currentColor','stroke-opacity':o,'stroke-width':w||1.4},bg); }
+    line(20,Y(0),360,Y(0),.45); if(x0<0&&x1>0) line(X(0),10,X(0),210,.45);
+    var t=a+(b-a)*p, P=seq?pts[Math.round(p*(pts.length-1))]:d.m==='p'?F(t,K):[t,F(t,K)], msg='', e=1e-4;
+    if(d.m==='i'){ for(var u=a;u<t;u+=(b-a)/120) line(X(u),Y(0),X(u),Y(F(u,K)),.18,3); msg='∫ ('+f4(a)+' → '+f4(t)+') f(x)dx ≈ <b>'+f4(area(function(x){return F(x,K);},a,t))+'</b>'; }
+    if(d.m==='r'){ var w=(b-a)/K,r=0; for(i=0;i<K;i++){ var y=F(a+(i+1)*w,K); r+=y*w; S('rect',{x:X(a+i*w),y:Y(y),width:X(a+w)-X(a),height:Y(0)-Y(y),fill:'currentColor','fill-opacity':.15,stroke:'currentColor'},bg); } msg='직사각형의 합 <b>'+f4(r)+'</b> → 정적분 '+f4(area(function(x){return F(x,K);},a,b)); }
+    if(seq){ pts.forEach(function(q){ S('circle',{cx:X(q[0]),cy:Y(q[1]),r:3,fill:'currentColor'},bg); }); msg='n = '+P[0]+', '+(d.m==='S'?'부분합 Sₙ':'aₙ')+' = <b>'+f4(P[1])+'</b>'; }
+    else S('polyline',{fill:'none',stroke:'currentColor','stroke-width':2,points:pts.filter(function(q){return isFinite(q[1]);}).map(function(q){return X(q[0])+','+Y(q[1]);}).join(' ')},bg);
+    if(d.m==='f'){ var m=(F(t+e,K)-F(t-e,K))/(2*e); line(X(t-1),Y(P[1]-m),X(t+1),Y(P[1]+m),.6,2); msg='x = '+f4(t)+', f(x) = <b>'+f4(P[1])+'</b>, 접선의 기울기 <b>'+f4(m)+'</b>'; }
+    if(d.m==='p'){ var A=F(t+e,K),B=F(t-e,K),dx=(A[0]-B[0])/(2*e),dy=(A[1]-B[1])/(2*e); msg='t = '+f4(t)+', 속도 ('+f4(dx)+', '+f4(dy)+'), 속력 <b>'+f4(Math.hypot(dx,dy))+'</b>'; }
+    h.style.display=d.m==='r'?'none':''; h.set(X(P[0]),Y(P[1])); out.innerHTML=msg;
+  }
+  drag(svg,h,function(px){ p=Math.max(0,Math.min(1,(px-20)/340)); draw(); });
+  draw();
+  var card=L.root.closest('.concept').querySelector('.formula'), hid=false;
+  var see=L.btn(L.ctrl(),'공식 가리고 떠올리기',true,function(){ hid=!hid; card.style.filter=hid?'blur(7px)':''; see.textContent=hid?'공식 다시 보기':'공식 가리고 떠올리기'; });
+ });
+});
+/* ================= 장착 ================= */
+var sections=$$('.concept');
+
+function mountLab(sec){
+  var id=sec.id, def=LABS[id]; if(!def) return;
+  var n=parseInt(id.slice(1),10);
+  var root=E('div');
+  var fig=sec.querySelector('.concept-figure');
+  if(fig && !fig.classList.contains('is-live')) fig.parentNode.replaceChild(root,fig);
+  else { var head=sec.querySelector('.concept-head'); head.parentNode.insertBefore(root,head.nextSibling); }
+  root.className='concept-figure is-live lab pending';
+  root.setAttribute('style','color:var(--c'+chOf(n)+');');
+  root.appendChild(E('span',{class:'live-badge',text:def.badge}));
+  root._def=def; root._n=n;
+  labObserver.observe(root);
+}
+var labObserver=new IntersectionObserver(function(es){
+  es.forEach(function(en){
+    if(!en.isIntersecting) return;
+    var root=en.target; labObserver.unobserve(root);
+    var def=root._def, n=root._n;
+    root.innerHTML=''; root.classList.remove('pending');
+    try{ var Lb=makeLab(root,n,def.badge); def.fn(Lb); }
+    catch(err){ root.innerHTML=''; root.className='concept-figure'; if(window.console) console.error('lab c'+n,err); }
+  });
+},{rootMargin:'500px 0px'});
+
+sections.forEach(function(sec){ mountLab(sec); });
+
+/* ---------- 커버리지 점검 (개발용) ---------- */
+window.__mathLab={labs:Object.keys(LABS).length};
+})();
+
+</script></body></html>
